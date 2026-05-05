@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🎉 Happy Birthday [His Name]! 🎉</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Arial', sans-serif; 
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            min-height: 100vh; 
+            overflow-x: hidden;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .hero { 
+            text-align: center; 
+            background: rgba(255,255,255,0.95); 
+            padding: 40px; 
+            border-radius: 20px; 
+            margin: 20px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        h1 { font-size: 3em; color: #e74c3c; margin-bottom: 10px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+        .message { font-size: 1.3em; color: #2c3e50; margin: 20px 0; }
+        .section { background: white; margin: 20px 0; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .playlist, .video { text-align: center; }
+        .coupons { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .coupon { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; transition: transform 0.3s; }
+        .coupon:hover { transform: scale(1.05); }
+        .confetti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1000; }
+        button { background: #e74c3c; color: white; border: none; padding: 15px 30px; font-size: 1.2em; border-radius: 50px; cursor: pointer; transition: all 0.3s; }
+        button:hover { background: #c0392b; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <div class="confetti" id="confetti"></div>
+    
+    <div class="container">
+        <div class="hero">
+            <h1>🎉 HAPPY BIRTHDAY [BESTIE KA NAAM]! 🎉</h1>
+            <p class="message">Tera online bro yahan hai! 💪 2 saal se saath lad rahe hain games mein, never met but always got your back! 🥳</p>
+            <button onclick="launchConfetti()">🎊 Party Start Karo! 🎊</button>
+        </div>
+
+        <div class="section">
+            <h2>📹 Mera Special Video Message</h2>
+            <div class="video">
+                <!-- Yahan apna video embed karo -->
+                <iframe width="100%" height="400" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" frameborder="0" allowfullscreen></iframe>
+                <p><em>Video dekh le bhai! 🔥</em></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎵 Hamara Friendship Playlist</h2>
+            <div class="playlist">
+                <!-- Spotify embed -->
+                <iframe src="https://open.spotify.com/embed/playlist/YOUR_PLAYLIST_ID" width="100%" height="352" frameBorder="0" allow="encrypted-media"></iframe>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎁 Birthday Coupons (Redeem Anytime!)</h2>
+            <div class="coupons">
+                <div class="coupon">✅ 1 Free Vent Session<br><small>Jo bhi tension ho, bol de!</small></div>
+                <div class="coupon">🎮 Priority Queue<br><small>Game mein pehle tu!</small></div>
+                <div class="coupon">😂 Custom Meme<br><small>Next roast ready!</small></div>
+                <div class="coupon">🌙 Late Night Call<br><small>24hr streaming!</small></div>
+                <div class="coupon">👑 Bestie Crown<br><small>Tu #1 forever!</small></div>
+            </div>
+        </div>
+
+        <div class="section" style="text-align: center;">
+            <h2>📅 Aaj Ka Plan</h2>
+            <p><strong>11 PM:</strong> Discord call + Among Us<br><strong>12 AM:</strong> Cake cutting (digital wala 😂)<br><strong>1 AM:</strong> Gaming marathon!</p>
+            <button onclick="window.open('discord.gg/YOUR_SERVER', '_blank')">🚀 Discord Join Karo!</button>
+        </div>
+    </div>
+
+    <script>
+        // Confetti effect
+        function launchConfetti() {
+            // Simple confetti (add more particles)
+            for(let i=0; i<100; i++) {
+                setTimeout(() => {
+                    let confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random()*100 + 'vw';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.background = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#feca57'][Math.floor(Math.random()*4)];
+                    confetti.style.animation = 'fall 3s linear forwards';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i*10);
+            }
+        }
+        
+        // Auto confetti on load
+        window.onload = () => launchConfetti();
+    </script>
+    
+    <style>
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</body>
+</html>
